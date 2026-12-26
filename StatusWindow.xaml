@@ -1,0 +1,71 @@
+<Window x:Class="MyDock.StatusWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MyDock Status" Height="76" SizeToContent="Width"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" Topmost="True" ShowInTaskbar="False">
+    <Window.Resources>
+        <Style x:Key="TombolStatus" TargetType="Button">
+            <Setter Property="MinWidth" Value="40" />
+            <Setter Property="Height" Value="42" />
+            <Setter Property="Margin" Value="2,0" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Latar" CornerRadius="10" Background="Transparent"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Latar" Property="Background" Value="#70FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Latar" Property="Background" Value="#B0FFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Ikon" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Foreground" Value="#222222" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+
+    <Border Margin="12" CornerRadius="26" BorderThickness="1" Padding="12,0"
+            BorderBrush="#90FFFFFF" Background="#99FFFFFF">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="12" ShadowDepth="3" Direction="270" Opacity="0.3" />
+        </Border.Effect>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Style="{StaticResource TombolStatus}" ToolTip="Wi-Fi" Click="Wifi_Click">
+                <TextBlock x:Name="IkonWifi" Style="{StaticResource Ikon}" Text="&#xE701;" />
+            </Button>
+            <Button Style="{StaticResource TombolStatus}" ToolTip="Bluetooth" Click="Bluetooth_Click">
+                <TextBlock Style="{StaticResource Ikon}" Text="&#xE702;" />
+            </Button>
+            <Button Style="{StaticResource TombolStatus}" ToolTip="Volume" Click="Volume_Click">
+                <TextBlock Style="{StaticResource Ikon}" Text="&#xE767;" />
+            </Button>
+            <Button x:Name="TombolBaterai" Style="{StaticResource TombolStatus}"
+                    Tag="ms-settings:batterysaver" ToolTip="Baterai" Click="Buka_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="IkonBaterai" Style="{StaticResource Ikon}" Text="&#xE83F;" />
+                    <TextBlock x:Name="TeksBaterai" FontSize="13" Foreground="#222222"
+                               Margin="5,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource TombolStatus}" Tag="ms-settings:dateandtime"
+                    x:Name="TombolJam" Click="Buka_Click">
+                <TextBlock x:Name="TeksJam" FontSize="15" FontWeight="SemiBold"
+                           Foreground="#222222" VerticalAlignment="Center" />
+            </Button>
+        </StackPanel>
+    </Border>
+</Window>

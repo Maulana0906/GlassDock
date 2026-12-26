@@ -20,8 +20,7 @@ public partial class MainWindow : Window
         ("Chrome", @"C:\Program Files\Google\Chrome\Application\chrome.exe"),
         ("Visual Studio Code", @"C:\Users\Lenovo\AppData\Local\Programs\Microsoft VS Code\Code.exe"),
         ("Notion", @"C:\Users\Lenovo\AppData\Local\Programs\Notion\Notion.exe"),
-        ("Command Prompt", Path.Combine(System32, "cmd.exe")),
-        ("Downloads", Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads")),
+        ("Git Bash", @"C:\Program Files\Git\git-bash.exe"),
     };
 
     public MainWindow()
@@ -30,7 +29,11 @@ public partial class MainWindow : Window
         MuatIkon();
         TambahTombolStart();
         SizeChanged += (_, _) => AturPosisi();
-        Loaded += (_, _) => AturPosisi();
+        Loaded += (_, _) =>
+        {
+            AturPosisi();
+            new StatusWindow { Owner = this }.Show();
+        };
     }
 
     private void AturPosisi()
@@ -49,7 +52,7 @@ public partial class MainWindow : Window
             var tombol = new Button
             {
                 ToolTip = nama,
-                Content = new Image { Source = AmbilIkon(lokasi), Width = 30, Height = 30 }
+                Content = new Image { Source = AmbilIkon(lokasi), Width = 26, Height = 26 }
             };
             tombol.Click += (_, _) => Buka(lokasi);
             IconPanel.Children.Add(tombol);
@@ -92,16 +95,30 @@ public partial class MainWindow : Window
                 FontSize = 22
             }
         };
-        tombol.Click += (_, _) =>
-        {
-            keybd_event(0x5B, 0, 0, UIntPtr.Zero); // tekan tombol Windows
-            keybd_event(0x5B, 0, 2, UIntPtr.Zero); // lepas
-        };
+       tombol.Click += (_, _) => TampilkanStart();
         IconPanel.Children.Insert(0, tombol); // taruh paling kiri
     }
 
     [DllImport("user32.dll")]
     private static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
+
+    private StartWindow? _start;
+    private DateTime _waktuTutupStart;
+
+    private void TampilkanStart()
+    {
+        if ((DateTime.Now - _waktuTutupStart).TotalMilliseconds < 300) return;
+
+        _start?.Close();
+        var start = new StartWindow(this);
+        start.Closed += (_, _) =>
+        {
+            _waktuTutupStart = DateTime.Now;
+            if (_start == start) _start = null;
+        };
+        _start = start;
+        start.Show();
+    }
 
     private void Keluar_Click(object sender, RoutedEventArgs e) => Close();
 

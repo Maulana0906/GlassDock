@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MyDock")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b5f4e39cb87ed1cf1e125fa3439f4d76fdfeb53a")]
 [assembly: System.Reflection.AssemblyProductAttribute("MyDock")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MyDock")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
